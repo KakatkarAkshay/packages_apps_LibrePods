@@ -1,0 +1,144 @@
+android_app {
+    name: "LibrePods",
+    srcs: [
+        "android/app/src/foss/java/**/*.kt",
+        "android/app/src/main/java/**/*.kt",
+        "aosp/java/**/*.kt",
+    ],
+    resource_dirs: [
+        "android/app/src/main/res",
+        "android/app/src/main/res-apple",
+        "aosp/res",
+    ],
+    java_resource_dirs: ["android/app/src/main/resources"],
+    manifest: "android/app/src/main/AndroidManifest.xml",
+    sdk_version: "current",
+    min_sdk_version: "33",
+    target_sdk_version: "37",
+    privileged: true,
+    use_embedded_native_libs: true,
+    jni_libs: [
+        "libbluetooth_socket",
+        "libl2c_fcr_hook",
+    ],
+    libs: ["LibrePods_libxposed-api"],
+    static_libs: [
+        "androidx-constraintlayout_constraintlayout",
+        "androidx.activity_activity-compose",
+        "androidx.appcompat_appcompat",
+        "androidx.compose.foundation_foundation",
+        "androidx.compose.foundation_foundation-layout",
+        "androidx.compose.material3_material3",
+        "androidx.compose.material_material-icons-core",
+        "androidx.compose.runtime_runtime",
+        "androidx.compose.ui_ui",
+        "androidx.compose.ui_ui-graphics",
+        "androidx.compose.ui_ui-text-google-fonts",
+        "androidx.compose.ui_ui-tooling-preview",
+        "androidx.core_core-ktx",
+        "androidx.dynamicanimation_dynamicanimation",
+        "androidx.lifecycle_lifecycle-process",
+        "androidx.lifecycle_lifecycle-runtime-compose",
+        "androidx.lifecycle_lifecycle-runtime-ktx",
+        "androidx.lifecycle_lifecycle-viewmodel-compose",
+        "androidx.navigation3_navigation3-runtime",
+        "androidx.navigation3_navigation3-ui",
+        "androidx.navigationevent_navigationevent",
+        "androidx.navigationevent_navigationevent-compose",
+        "kotlin-parcelize-runtime",
+        "kotlin-stdlib",
+        "kotlinx_coroutines_android",
+        "LibrePods_aboutlibraries-compose-m3",
+        "LibrePods_aboutlibraries-core",
+        "LibrePods_accompanist-permissions",
+        "LibrePods_backdrop",
+        "LibrePods_haze",
+        "LibrePods_haze-materials",
+        "LibrePods_libxposed-service",
+    ],
+    kotlin_plugins: ["kotlin-parcelize-compiler-plugin"],
+    kotlincflags: ["-opt-in=androidx.compose.material3.ExperimentalMaterial3ExpressiveApi"],
+    optimize: {
+        optimize: true,
+        proguard_flags_files: ["android/app/proguard-rules.pro"],
+        shrink_resources: true,
+    },
+    required: [
+        "privapp_whitelist_me.kavishdevar.librepods.xml",
+        "default-permissions-me.kavishdevar.librepods.xml",
+        "hiddenapi-whitelist-me.kavishdevar.librepods.xml",
+        "me.kavishdevar.librepods.apple_vendor_id.xml",
+    ],
+}
+
+cc_library_shared {
+    name: "libbluetooth_socket",
+    srcs: ["android/app/src/main/cpp/bluetooth_socket.cpp"],
+    cflags: [
+        "-O2",
+        "-Wno-unused-parameter",
+    ],
+    sdk_version: "current",
+    min_sdk_version: "33",
+    stl: "c++_static",
+    shared_libs: [
+        "libandroid",
+        "liblog",
+    ],
+}
+
+cc_library_shared {
+    name: "libl2c_fcr_hook",
+    srcs: [
+        "android/app/src/main/cpp/l2c_fcr_hook.cpp",
+        "android/app/src/main/cpp/xz/xz_crc32.c",
+        "android/app/src/main/cpp/xz/xz_crc64.c",
+        "android/app/src/main/cpp/xz/xz_sha256.c",
+        "android/app/src/main/cpp/xz/xz_dec_stream.c",
+        "android/app/src/main/cpp/xz/xz_dec_lzma2.c",
+        "android/app/src/main/cpp/xz/xz_dec_bcj.c",
+    ],
+    local_include_dirs: ["android/app/src/main/cpp/xz"],
+    cflags: [
+        "-DXZ_DEC_X86",
+        "-DXZ_DEC_ARM",
+        "-DXZ_DEC_ARMTHUMB",
+        "-DXZ_DEC_ARM64",
+        "-DXZ_DEC_ANY_CHECK",
+        "-DXZ_USE_CRC64",
+        "-DXZ_USE_SHA256",
+        "-DXZ_DEC_CONCATENATED",
+        "-Wno-unused-parameter",
+    ],
+    sdk_version: "current",
+    min_sdk_version: "33",
+    stl: "c++_static",
+    shared_libs: [
+        "libandroid",
+        "liblog",
+    ],
+}
+
+prebuilt_etc {
+    name: "privapp_whitelist_me.kavishdevar.librepods.xml",
+    src: "privapp_whitelist_me.kavishdevar.librepods.xml",
+    relative_install_path: "permissions",
+}
+
+prebuilt_etc {
+    name: "default-permissions-me.kavishdevar.librepods.xml",
+    src: "default-permissions-me.kavishdevar.librepods.xml",
+    relative_install_path: "default-permissions",
+}
+
+prebuilt_etc {
+    name: "hiddenapi-whitelist-me.kavishdevar.librepods.xml",
+    src: "hiddenapi-whitelist-me.kavishdevar.librepods.xml",
+    relative_install_path: "sysconfig",
+}
+
+prebuilt_etc {
+    name: "me.kavishdevar.librepods.apple_vendor_id.xml",
+    src: "me.kavishdevar.librepods.apple_vendor_id.xml",
+    relative_install_path: "permissions",
+}

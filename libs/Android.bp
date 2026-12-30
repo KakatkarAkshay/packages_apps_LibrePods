@@ -1,0 +1,149 @@
+android_library_import {
+    name: "LibrePods_aboutlibraries-compose-core",
+    aars: ["aboutlibraries-compose-core-android-14.2.0.aar"],
+    sdk_version: "current",
+    min_sdk_version: "21",
+    static_libs: [
+        "androidx.compose.foundation_foundation",
+        "androidx.compose.runtime_runtime",
+        "androidx.compose.ui_ui",
+        "androidx.compose.ui_ui-tooling-preview",
+        "kotlin-stdlib",
+        "LibrePods_aboutlibraries-core",
+        "LibrePods_compose-stability-runtime",
+    ],
+}
+
+android_library_import {
+    name: "LibrePods_aboutlibraries-compose-m3",
+    aars: ["aboutlibraries-compose-m3-android-14.2.0.aar"],
+    sdk_version: "current",
+    min_sdk_version: "21",
+    static_libs: [
+        "androidx.compose.foundation_foundation",
+        "androidx.compose.material3_material3",
+        "androidx.compose.runtime_runtime",
+        "androidx.compose.ui_ui",
+        "androidx.compose.ui_ui-tooling-preview",
+        "androidx.core_core-ktx",
+        "kotlin-stdlib",
+        "LibrePods_aboutlibraries-compose-core",
+        "LibrePods_aboutlibraries-core",
+        "LibrePods_compose-stability-runtime",
+    ],
+}
+
+android_library_import {
+    name: "LibrePods_aboutlibraries-core",
+    aars: ["aboutlibraries-core-android-14.2.0.aar"],
+    sdk_version: "current",
+    min_sdk_version: "21",
+    static_libs: [
+        "kotlin-stdlib",
+        "kotlinx_serialization_json",
+    ],
+}
+
+android_library_import {
+    name: "LibrePods_accompanist-permissions",
+    aars: ["accompanist-permissions-0.37.3.aar"],
+    sdk_version: "current",
+    min_sdk_version: "21",
+    static_libs: [
+        "androidx.activity_activity-compose",
+        "androidx.compose.foundation_foundation",
+        "kotlin-stdlib",
+        "kotlinx_coroutines_android",
+    ],
+}
+
+android_library_import {
+    name: "LibrePods_backdrop",
+    aars: ["backdrop-android-2.0.0-alpha03.aar"],
+    sdk_version: "current",
+    min_sdk_version: "21",
+    static_libs: [
+        "androidx.compose.foundation_foundation",
+        "androidx.compose.ui_ui",
+        "androidx.compose.ui_ui-graphics",
+        "kotlin-stdlib",
+        "LibrePods_shapes",
+    ],
+}
+
+android_library_import {
+    name: "LibrePods_compose-stability-runtime",
+    aars: ["compose-stability-runtime-android-0.7.1.aar"],
+    sdk_version: "current",
+    min_sdk_version: "21",
+    static_libs: [
+        "androidx.compose.runtime_runtime",
+        "kotlin-stdlib",
+    ],
+}
+
+android_library_import {
+    name: "LibrePods_haze",
+    aars: ["haze-android-1.7.2.aar"],
+    sdk_version: "current",
+    min_sdk_version: "23",
+    static_libs: [
+        "androidx.activity_activity",
+        "androidx.collection_collection",
+        "androidx.compose.foundation_foundation",
+        "androidx.compose.ui_ui",
+        "androidx.tracing_tracing-ktx",
+        "kotlin-stdlib",
+    ],
+}
+
+android_library_import {
+    name: "LibrePods_haze-materials",
+    aars: ["haze-materials-android-1.7.2.aar"],
+    sdk_version: "current",
+    min_sdk_version: "23",
+    static_libs: [
+        "androidx.compose.material3_material3",
+        "kotlin-stdlib",
+        "LibrePods_haze",
+    ],
+}
+
+java_import {
+    name: "LibrePods_libxposed-api",
+    jars: ["api-101.0.0.jar"],
+    sdk_version: "current",
+    min_sdk_version: "26",
+}
+
+android_library_import {
+    name: "LibrePods_libxposed-interface",
+    aars: ["interface-101.0.0.aar"],
+    sdk_version: "current",
+    min_sdk_version: "26",
+    static_libs: [
+        "kotlin-stdlib",
+    ],
+}
+
+android_library_import {
+    name: "LibrePods_libxposed-service",
+    aars: ["service-101.0.0.aar"],
+    sdk_version: "current",
+    min_sdk_version: "26",
+    static_libs: [
+        "kotlin-stdlib",
+        "LibrePods_libxposed-interface",
+    ],
+}
+
+android_library_import {
+    name: "LibrePods_shapes",
+    aars: ["shapes-android-1.2.0.aar"],
+    sdk_version: "current",
+    min_sdk_version: "21",
+    static_libs: [
+        "androidx.compose.ui_ui",
+        "kotlin-stdlib",
+    ],
+}
